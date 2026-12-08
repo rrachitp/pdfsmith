@@ -3,5 +3,5 @@ pypdf>=5.0
 pikepdf>=10.16
 pypdfium2>=4.30
 Pillow>=10.1
-pyhanko>=0.25
+pyhanko>=0.38.0
 rapidocr_onnxruntime>=1.2
