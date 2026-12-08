@@ -10,7 +10,7 @@ readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "rrachitp" }]
 requires-python = ">=3.10"
-dependencies = ["PySide6>=6.6", "pypdf>=5.0", "pikepdf>=10.16", "pypdfium2>=4.30", "Pillow>=10.1", "pyhanko>=0.25", "rapidocr_onnxruntime>=1.2"]
+dependencies = ["PySide6>=6.6", "pypdf>=5.0", "pikepdf>=10.16", "pypdfium2>=4.30", "Pillow>=10.1", "pyhanko>=0.38.0", "rapidocr_onnxruntime>=1.2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.5"]
