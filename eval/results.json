@@ -1,0 +1,51 @@
+{
+  "compress": {
+    "screen": {
+      "before": 1963800,
+      "after": 74569,
+      "saved_pct": 96.2
+    },
+    "ebook": {
+      "before": 1963800,
+      "after": 281814,
+      "saved_pct": 85.6
+    },
+    "print": {
+      "before": 1963800,
+      "after": 768432,
+      "saved_pct": 60.9
+    },
+    "lossless": {
+      "before": 1963800,
+      "after": 1963672,
+      "saved_pct": 0.0
+    }
+  },
+  "ocr": {
+    "200": {
+      "pages": 2,
+      "words": 90,
+      "seconds_per_page": 2.51,
+      "word_error_rate": 0.1127
+    },
+    "300": {
+      "pages": 2,
+      "words": 104,
+      "seconds_per_page": 5.04,
+      "word_error_rate": 0.007
+    }
+  },
+  "redact": {
+    "items_found": 9,
+    "kinds": [
+      "aadhaar",
+      "account",
+      "email",
+      "ifsc",
+      "pan",
+      "phone"
+    ],
+    "still_extractable_after_black_box_overlay": 9,
+    "still_extractable_after_pdfsmith": 0
+  }
+}

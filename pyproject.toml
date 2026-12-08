@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pdfsmith"
+version = "1.0.0"
+description = "Offline PDF toolkit: organise, compress, OCR, true redaction, fill forms and sign, without uploading anything. A Windows desktop app."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "rrachitp" }]
+requires-python = ">=3.10"
+dependencies = ["PySide6>=6.6", "pypdf>=5.0", "pikepdf>=10.16", "pypdfium2>=4.30", "Pillow>=10.1", "pyhanko>=0.25", "rapidocr_onnxruntime>=1.2"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.5"]
+
+[project.urls]
+Homepage = "https://github.com/rrachitp/pdfsmith"
+
+[project.scripts]
+pdfsmith = "pdfsmith.__main__:main"
+
+[project.gui-scripts]
+pdfsmith-app = "pdfsmith.ui.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["E501", "B008", "I001", "UP007", "B023", "E731", "B905", "E741", "UP045"]
