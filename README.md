@@ -96,12 +96,14 @@ Measured with `python tools/benchmark.py samples` on the generated samples ([`ev
 | High quality (220 dpi) | 750 KB | 60.9% |
 | Lossless (structure only) | 1.9 MB | 0.0% (the images were already JPEG) |
 
-**OCR** of the same scan, compared with the text it was generated from:
+**OCR** of the same scan, compared with the text it was generated from (RapidOCR 1.4.4, the version pip installs on Python 3.11/3.12):
 
 | Render resolution | Word error rate | Time per page |
 |---|---|---|
-| 200 dpi | 11.3% (one two-line paragraph missed) | 2.5 s |
-| **300 dpi** *(default)* | **0.7%** | 5.0 s |
+| 200 dpi | 0.7% | 3.0 s |
+| **300 dpi** *(default)* | **0.7%** | 2.5 s |
+
+With the older RapidOCR 1.2.3 (the newest available for Python 3.13), 200 dpi missed a two-line paragraph (11.3% WER), which is why 300 dpi is the default. RapidOCR 1.4 sometimes drops the space after a label (`PANABCPE1234F`), so the PAN pattern accepts a "PAN" prefix glued to the number.
 
 These samples are synthetic: clean fonts, a slight skew and paper texture. Real phone photos of documents will do worse. Hindi and other non-Latin scripts are not supported by the bundled models yet.
 

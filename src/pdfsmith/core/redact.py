@@ -66,7 +66,8 @@ PATTERNS: dict[str, Pattern] = {
     "phone": Pattern("Phone numbers", re.compile(r"(?<![\w\d])(?:\+91[\s-]?|0)?[6-9]\d{4}[\s-]?\d{5}(?!\d)")),
     "aadhaar": Pattern("Aadhaar numbers", re.compile(r"(?<!\d)[2-9]\d{3}[\s-]?\d{4}[\s-]?\d{4}(?!\d)"),
                        lambda s: verhoeff_ok(re.sub(r"\D", "", s))),
-    "pan": Pattern("PAN numbers", re.compile(r"\b[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]\b")),
+    # OCR often glues the label to the number ("PANABCPE1234F"), so allow "PAN" right before it
+    "pan": Pattern("PAN numbers", re.compile(r"(?:(?<=PAN)|(?<![A-Za-z0-9]))[A-Z]{3}[PCHFATBLJG][A-Z]\d{4}[A-Z]\b")),
     "ifsc": Pattern("IFSC codes", re.compile(r"\b[A-Z]{4}0[A-Z0-9]{6}\b")),
     "card": Pattern("Card numbers", re.compile(r"(?<!\d)[2-6]\d{3}(?:[ -]?\d{4}){2}[ -]?\d{3,4}(?!\d)"),
                     lambda s: luhn_ok(re.sub(r"\D", "", s))),

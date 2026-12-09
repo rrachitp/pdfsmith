@@ -47,6 +47,9 @@ def test_images_roundtrip(tmp_path):
 def test_find_patterns_and_checksums(tpdf):
     assert redact.verhoeff_ok(AADHAAR.replace(" ", "")) and not redact.verhoeff_ok("234567890123")
     assert redact.luhn_ok("4111111111111111") and not redact.luhn_ok("4111111111111112")
+    pan = redact.PATTERNS["pan"].regex
+    assert pan.search("PANABCPE1234F").group(0) == "ABCPE1234F"           # label glued on by OCR
+    assert pan.search("PAN: ABCPE1234F") and not pan.search("XABCPE1234F")
     found = [(m.page, m.kind, m.text) for m in redact.find(tpdf, kinds=["aadhaar", "pan", "phone", "email"])]
     assert sorted(found) == sorted([(0, "aadhaar", AADHAAR), (0, "pan", PAN), (0, "phone", "+91 98765 43210"),
                                     (0, "email", "ravi.kumar@example.com"), (2, "email", "asha@example.org")])
